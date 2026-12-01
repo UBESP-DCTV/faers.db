@@ -9,35 +9,26 @@ on:
       - develop
 
 name: test-coverage
-# updated (cache@v1 to cache@v2) from https://github.com/r-lib/actions/blob/master/examples/test-coverage.yaml
-# updated (to support {renv}) from https://rstudio.github.io/renv/articles/ci.html#github-actions
 
 jobs:
   test-coverage:
-    runs-on: macOS-latest
+    runs-on: ubuntu-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      RENV_PATHS_ROOT: ~/.local/share/renv
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     steps:
-      - uses: actions/checkout@v3
-
-      - uses: r-lib/actions/setup-r@v2
+      - uses: actions/checkout@v4
 
       - uses: r-lib/actions/setup-pandoc@v2
 
-      - name: Cache R packages
-        uses: actions/cache@v2
+      - uses: r-lib/actions/setup-r@v2
         with:
-          path: ${{ env.RENV_PATHS_ROOT }}
-          key: ${{ runner.os }}-renv-${{ hashFiles('**/renv.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-renv-
+          use-public-rspm: true
 
-      - name: Install dependencies
-        run: |
-          if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
-          renv::restore()
-          renv::install("covr")
+      - uses: r-lib/actions/setup-renv@v2
+
+      - name: Install covr
+        run: renv::install("covr")
         shell: Rscript {0}
 
       - name: Test coverage
