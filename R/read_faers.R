@@ -241,6 +241,7 @@ read_ther <- function(path) {
 
 
 period_from_path <- function(path) {
+  path <- drop_new_suffix(path)
   start_substring <- -8L
   end_substring <- -5L
   stringr::str_sub(path, start_substring, end_substring)
@@ -248,20 +249,33 @@ period_from_path <- function(path) {
 
 
 year_from_path <- function(path) {
+  path <- drop_new_suffix(path)
   start_substring <- -8L
   end_substring <- -7L
   stringr::str_sub(path, start_substring, end_substring)
 }
 
 quarter_from_path <- function(path) {
+  path <- drop_new_suffix(path)
   start_substring <- -5L
   end_substring <- -5L
   stringr::str_sub(path, start_substring, end_substring)
 }
 
 name_from_path <- function(path) {
+  path <- drop_new_suffix(path)
   start_substring <- -12L
   end_substring <- -9L
   name <- stringr::str_sub(path, start_substring, end_substring)
   stringr::str_to_lower(name)
+}
+
+# FDA republished some files with a "_new" suffix (e.g., DEMO18Q1_new.txt):
+# the suffix is dropped before reading name and period from the path.
+drop_new_suffix <- function(path) {
+  stringr::str_replace(
+    path,
+    stringr::regex("_new(\\.txt)$", ignore_case = TRUE),
+    "\\1"
+  )
 }
