@@ -9,7 +9,7 @@ unzip_faers <- function(
   file.path(base_dir, faers_raw_dir) |>
     fs::dir_ls(recurse = TRUE, type = "file", regexp = "\\.zip") |>
     purrr::walk(\(x) {
-      unzip(x, exdir = unzip_path)
+      utils::unzip(x, exdir = unzip_path)
   }, .progress = TRUE)
   usethis::ui_done("FAERS unzipped!")
 
