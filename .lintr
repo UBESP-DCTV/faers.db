@@ -3,10 +3,9 @@ linters: linters_with_defaults(
     todo_comment_linter(),
     object_name_linter(styles = "snake_case"),
     object_length_linter(),
-    extraction_operator_linter(),
     implicit_integer_linter(),
     absolute_path_linter(),
-    semicolon_terminator_linter(),
-    unneeded_concatenation_linter(),
+    semicolon_linter(),
+    unnecessary_concatenation_linter(),
     undesirable_operator_linter()
   )
