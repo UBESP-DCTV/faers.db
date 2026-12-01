@@ -1,4 +1,6 @@
 # faers.db (development version)
+* `read_faers()` reads FAERS files republished with the `_new` suffix
+  (e.g., `DEMO18Q1_new.txt` in the 2018Q1 zip).
 * add unzip_faers()
 * Create `read_faers()` function, which includes all `read_*()` function
   (with * in {`demo`, `drug`, `indi`, `outc`, `reac`,`rpsr`, and `ther`})
